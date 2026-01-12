@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LumenTOR - Dark Web Intelligence Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-dark bg-dark sticky-top">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-shield-lock"></i> LumenTOR
+            </span>
+            <span class="text-light">AI-Powered Dark Web Intelligence System</span>
+        </div>
+    </nav>
+
+    <div class="main-content">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h6>Navigation</h6>
+            </div>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a class="nav-link active" href="#dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#crawler"><i class="bi bi-robot"></i> Crawler</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#results"><i class="bi bi-search"></i> Detections</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="#bitcoin"><i class="bi bi-coin"></i> Bitcoin</a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Header Section -->
+            <div class="header-section">
+                <div class="row">
+                    <div class="col-md-8">
+                        <h1 class="page-title">Intelligence Dashboard</h1>
+                        <p class="text-muted">Real-time monitoring and analysis of dark web activities</p>
+                    </div>
+                    <div class="col-md-4 text-end">
+                        <div class="system-status">
+                            <span class="badge bg-secondary">System Status</span>
+                            <div class="status-indicator">
+                                <span class="status-dot" id="statusDot"></span>
+                                <span id="statusText" class="status-text">Idle</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Control Panel -->
+            <section id="crawler" class="control-panel card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="bi bi-robot"></i> Crawler Control</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="btn-group" role="group">
+                                <button id="startBtn" class="btn btn-success btn-lg">
+                                    <i class="bi bi-play-circle"></i> Start Crawler
+                                </button>
+                                <button id="stopBtn" class="btn btn-danger btn-lg">
+                                    <i class="bi bi-stop-circle"></i> Stop Crawler
+                                </button>
+                                <button id="refreshBtn" class="btn btn-info btn-lg">
+                                    <i class="bi bi-arrow-clockwise"></i> Refresh Data
+                                </button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="crawler-stats">
+                                <small class="text-muted">Crawler Activity</small>
+                                <div class="activity-bar">
+                                    <div class="progress">
+                                        <div class="progress-bar progress-bar-striped progress-bar-animated" id="crawlerProgress" role="progressbar" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Key Metrics -->
+            <section id="dashboard" class="metrics-section">
+                <h4 class="section-title">Key Metrics</h4>
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="metric-card metric-urls">
+                            <div class="metric-icon"><i class="bi bi-link-45deg"></i></div>
+                            <div class="metric-content">
+                                <h3 id="totalUrls">0</h3>
+                                <p>Crawled URLs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="metric-card metric-analyses">
+                            <div class="metric-icon"><i class="bi bi-search"></i></div>
+                            <div class="metric-content">
+                                <h3 id="totalAnalyses">0</h3>
+                                <p>Analyses</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="metric-card metric-bitcoin">
+                            <div class="metric-icon"><i class="bi bi-coin"></i></div>
+                            <div class="metric-content">
+                                <h3 id="totalBitcoin">0</h3>
+                                <p>Bitcoin Addresses</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 mb-3">
+                        <div class="metric-card metric-alerts">
+                            <div class="metric-icon"><i class="bi bi-exclamation-triangle"></i></div>
+                            <div class="metric-content">
+                                <h3 id="highConfidence">0</h3>
+                                <p>High Confidence</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-bar-chart"></i> Crime Category Distribution</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="categoryChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="bi bi-pie-chart"></i> Detection Types</h5>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="typeChart" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- URLs Table -->
+            <section class="urls-section card mt-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-table"></i> Recently Crawled URLs</h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm" id="urlsTable">
+                            <thead class="table-light">
+                                <tr>
+                                    <th><i class="bi bi-hash"></i> ID</th>
+                                    <th><i class="bi bi-link"></i> URL</th>
+                                    <th><i class="bi bi-file-text"></i> Title</th>
+                                    <th><i class="bi bi-clock"></i> Discovered</th>
+                                    <th><i class="bi bi-gear"></i> Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="urlsTableBody">
+                                <!-- Populated by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Detection Results -->
+            <section id="results" class="results-section card mt-4">
+                <div class="card-header bg-warning text-dark">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h5 class="mb-0"><i class="bi bi-exclamation-circle"></i> Detection Results</h5>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="filter-controls d-flex gap-2">
+                                <select id="categoryFilter" class="form-select form-select-sm">
+                                    <option value="">All Categories</option>
+                                    <option value="drugs">Drugs</option>
+                                    <option value="weapons">Weapons</option>
+                                    <option value="fraud">Fraud</option>
+                                    <option value="normal">Normal</option>
+                                </select>
+                                <label class="form-label mb-0">Min Confidence:</label>
+                                <input type="range" id="confidenceFilter" class="form-range" min="0" max="1" step="0.1" value="0.5" style="max-width: 150px;">
+                                <span id="confidenceValue" class="badge bg-secondary">0.5</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div id="resultsContainer" class="results-grid">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bitcoin Addresses -->
+            <section id="bitcoin" class="bitcoin-section card mt-4">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0"><i class="bi bi-coin"></i> Bitcoin Addresses</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row" id="bitcoinContainer">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
